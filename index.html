@@ -10,28 +10,51 @@
 <body>
 
     <header class="toolbar">
-        <h1>DC Circuit Simulator</h1>
-
-        <button>Battery</button>
-        <button>Resistor</button>
-        <button>Wire</button>
-        <button>Delete</button>
-    </header>
+    <h1>DC Circuit Simulator</h1>
+    <div class="toolbar-buttons">
+        <button>🔋 Battery</button>
+        <button>Ω Resistor</button>
+        <button>⚡ Wire</button>
+        <button>🔘 Switch</button>
+        <button>🗑 Delete</button>
+    </div>
+</header>
 
     <main class="container">
 
         <section class="canvas">
-            <h2>Canvas Area</h2>
-            <p>Draw your circuit here.</p>
-        </section>
+    <div class="canvas-header">
+        <h2>Drawing Workspace</h2>
+    </div>
+    <canvas
+        id="circuitCanvas"
+        width="1000"
+        height="600">
+    </canvas>
+</section>
 
         <aside class="output">
             <h2>Output</h2>
 
-            <p>Total Resistance: -- Ω</p>
-            <p>Current: -- A</p>
-            <p>Voltage: -- V</p>
-            <p>Power: -- W</p>
+            <div class="info-box">
+    <span>Total Resistance</span>
+    <strong>0 Ω</strong>
+</div>
+
+<div class="info-box">
+    <span>Current</span>
+    <strong>0 A</strong>
+</div>
+
+<div class="info-box">
+    <span>Voltage</span>
+    <strong>0 V</strong>
+</div>
+
+<div class="info-box">
+    <span>Power</span>
+    <strong>0 W</strong>
+</div>
 
             <button>Run Simulation</button>
             <button>Clear Circuit</button>
