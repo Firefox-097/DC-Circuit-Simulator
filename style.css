@@ -85,3 +85,13 @@ body{
     margin-top:6px;
     font-size:22px;
 }
+.active-tool{
+    background:#2196f3 !important;
+    color:white;
+}
+.statusbar{
+    background:#222;
+    color:white;
+    padding:12px 20px;
+    font-size:15px;
+}

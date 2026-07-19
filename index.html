@@ -12,11 +12,11 @@
     <header class="toolbar">
     <h1>DC Circuit Simulator</h1>
     <div class="toolbar-buttons">
-        <button>🔋 Battery</button>
-        <button>Ω Resistor</button>
-        <button>⚡ Wire</button>
-        <button>🔘 Switch</button>
-        <button>🗑 Delete</button>
+        <button id="batteryBtn">Battery</button>
+<button id="resistorBtn">Resistor</button>
+<button id="wireBtn">Wire</button>
+<button id="switchBtn">Switch</button>
+<button id="deleteBtn">Delete</button>
     </div>
 </header>
 
@@ -62,7 +62,9 @@
         </aside>
 
     </main>
-
+    <footer class="statusbar">
+    <span id="statusText">Status : Ready</span>
+</footer>
     <script src="app.js"></script>
 
 </body>
