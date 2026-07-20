@@ -1,16 +1,15 @@
 class Battery {
-    constructor(id, voltage = 12) {
+
+    constructor(id, voltage) {
         this.id = id;
         this.type = "battery";
-
         this.voltage = voltage;
-
-        this.x = 0;
-        this.y = 0;
-
-        this.positive = null;
-        this.negative = null;
+        this.terminals = {
+            positive: null,
+            negative: null
+        };
     }
+
 }
 
 export default Battery;

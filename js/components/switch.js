@@ -1,10 +1,15 @@
 class Switch {
+
     constructor(id) {
         this.id = id;
         this.type = "switch";
-
-        this.isClosed = true;
+        this.state = false;
+        this.terminals = {
+            left: null,
+            right: null
+        };
     }
+
 }
 
 export default Switch;
