@@ -6,6 +6,10 @@ import "./js/ui/wireTool.js";
 import { components, canvasState } from "./js/ui/canvas.js";
 import { wires, drawWires } from "./js/ui/wireTool.js";
 
+import Simulator from "./js/solver/simulator.js";
+
+const simulator = new Simulator();
+
 const resetBtn = document.getElementById("resetBtn");
 
 resetBtn.addEventListener("click", () => {
