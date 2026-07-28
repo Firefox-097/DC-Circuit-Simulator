@@ -9,7 +9,19 @@ import { wires, drawWires } from "./js/ui/wireTool.js";
 import Simulator from "./js/solver/simulator.js";
 
 const simulator = new Simulator();
+const runBtn = document.getElementById("runBtn");
+runBtn.addEventListener("click", () => {
 
+    const result = simulator.startSimulation();
+
+    document.getElementById("simulationOutput").innerHTML = `
+        <p>Total Resistance: ${result.resistance} Ω</p>
+        <p>Current: ${result.current} A</p>
+        <p>Voltage: ${result.voltage} V</p>
+        <p>Power: ${result.power} W</p>
+    `;
+
+});
 const resetBtn = document.getElementById("resetBtn");
 
 resetBtn.addEventListener("click", () => {
