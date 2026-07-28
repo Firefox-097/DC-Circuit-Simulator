@@ -5,9 +5,9 @@ class Battery {
         this.type = "battery";
         this.voltage = voltage;
         this.terminals = {
-            positive: null,
-            negative: null
-        };
+        left: null,
+        right: null
+      };
     }
 
 }

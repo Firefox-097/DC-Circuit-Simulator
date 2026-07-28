@@ -26,7 +26,7 @@ class GraphBuilder {
     });
 
     this.wires.forEach(wire => {
-        this.graph.addComponent(wire);
+        this.graph.addWire(wire);
     });
 
     // -----------------------------
@@ -69,8 +69,6 @@ class GraphBuilder {
         terminalToNode.set(fromKey, node);
         terminalToNode.set(toKey, node);
 
-        node.addWire(wire.id);
-
     });
 
     // -----------------------------
@@ -84,7 +82,7 @@ class GraphBuilder {
 
             case "battery":
 
-                terminals = ["positive", "negative"];
+                terminals = ["left", "right"];
                 break;
 
             case "resistor":
@@ -133,8 +131,8 @@ class GraphBuilder {
 
             case "battery":
 
-                terminal1 = "positive";
-                terminal2 = "negative";
+                terminal1 = "left";
+                terminal2 = "right";
                 break;
 
             case "resistor":
