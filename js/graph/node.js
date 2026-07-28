@@ -13,12 +13,24 @@ class Node {
     }
 
     addComponent(componentId) {
+
+    if (!this.connectedComponents.includes(componentId)) {
+
         this.connectedComponents.push(componentId);
+
     }
 
-    addWire(wireId) {
+}
+
+addWire(wireId) {
+
+    if (!this.connectedWires.includes(wireId)) {
+
         this.connectedWires.push(wireId);
+
     }
+
+}
 
 }
 

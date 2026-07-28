@@ -6,49 +6,185 @@ import Branch from "./branch.js";
 
 class GraphBuilder {
 
-    constructor(components = []) {
+    constructor(components = [], wires = []) {
 
-        this.components = components;
+    this.components = components;
 
-        this.graph = new Graph();
+    this.wires = wires;
 
-    }
+    this.graph = new Graph();
+
+}
 
     buildGraph() {
 
-        // Add every component to graph
-        this.components.forEach(component => {
+    // -----------------------------
+    // Add all components to graph
+    // -----------------------------
+    this.components.forEach(component => {
+        this.graph.addComponent(component);
+    });
 
-            this.graph.addComponent(component);
+    this.wires.forEach(wire => {
+        this.graph.addComponent(wire);
+    });
+
+    // -----------------------------
+    // Terminal -> Node mapping
+    // -----------------------------
+    const terminalToNode = new Map();
+
+    let nodeCount = 1;
+
+    // -----------------------------
+    // Create nodes from wires
+    // -----------------------------
+    this.wires.forEach(wire => {
+
+        const fromKey = `${wire.from}_${wire.fromTerminal}`;
+        const toKey = `${wire.to}_${wire.toTerminal}`;
+
+        let node;
+
+        if (terminalToNode.has(fromKey)) {
+
+            node = terminalToNode.get(fromKey);
+
+        }
+
+        else if (terminalToNode.has(toKey)) {
+
+            node = terminalToNode.get(toKey);
+
+        }
+
+        else {
+
+            node = new Node(`N${nodeCount++}`);
+
+            this.graph.addNode(node);
+
+        }
+
+        terminalToNode.set(fromKey, node);
+        terminalToNode.set(toKey, node);
+
+        node.addWire(wire.id);
+
+    });
+
+    // -----------------------------
+    // Create isolated nodes
+    // -----------------------------
+    this.components.forEach(component => {
+
+        let terminals = [];
+
+        switch (component.type) {
+
+            case "battery":
+
+                terminals = ["positive", "negative"];
+                break;
+
+            case "resistor":
+
+                terminals = ["left", "right"];
+                break;
+
+            case "switch":
+
+                terminals = ["left", "right"];
+                break;
+
+            default:
+
+                terminals = [];
+
+        }
+
+        terminals.forEach(terminal => {
+
+            const key = `${component.id}_${terminal}`;
+
+            if (!terminalToNode.has(key)) {
+
+                const node = new Node(`N${nodeCount++}`);
+
+                this.graph.addNode(node);
+
+                terminalToNode.set(key, node);
+
+            }
 
         });
 
-        // ---------- SAMPLE GRAPH ----------
-        // This will later be replaced with automatic node detection.
+    });
 
-        const node1 = new Node("N1");
-        const node2 = new Node("N2");
+    // -----------------------------
+    // Create branches
+    // -----------------------------
+    this.components.forEach(component => {
 
-        node1.addComponent("Battery1");
-        node1.addComponent("R1");
+        let terminal1;
+        let terminal2;
 
-        node2.addComponent("R1");
+        switch (component.type) {
 
-        this.graph.addNode(node1);
-        this.graph.addNode(node2);
+            case "battery":
 
-        const branch1 = new Branch(
-            "B1",
-            "N1",
-            "N2",
-            "R1"
+                terminal1 = "positive";
+                terminal2 = "negative";
+                break;
+
+            case "resistor":
+
+                terminal1 = "left";
+                terminal2 = "right";
+                break;
+
+            case "switch":
+
+                terminal1 = "left";
+                terminal2 = "right";
+                break;
+
+            default:
+
+                return;
+
+        }
+
+        const node1 = terminalToNode.get(
+            `${component.id}_${terminal1}`
         );
 
-        this.graph.addBranch(branch1);
+        const node2 = terminalToNode.get(
+            `${component.id}_${terminal2}`
+        );
 
-        return this.graph;
+        node1.addComponent(component.id);
+        node2.addComponent(component.id);
 
-    }
+        const branch = new Branch(
+
+            `B${this.graph.branches.length + 1}`,
+
+            node1.id,
+
+            node2.id,
+
+            component.id
+
+        );
+
+        this.graph.addBranch(branch);
+
+    });
+
+    return this.graph;
+
+}
 
 }
 

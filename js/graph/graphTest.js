@@ -12,7 +12,9 @@ const components = [
     resistor
 ];
 
-const builder = new GraphBuilder(components);
+const wires = [];
+
+const builder = new GraphBuilder(components, wires);
 
 const graph = builder.buildGraph();
 
