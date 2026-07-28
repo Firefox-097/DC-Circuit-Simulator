@@ -1,13 +1,29 @@
-const statusText=document.getElementById("statusText");
-const tools=document.querySelectorAll(".toolbar button");
-tools.forEach(button=>{
-    button.addEventListener("click",()=>{
+import "./js/ui/toolbar.js";
+import "./js/ui/canvas.js";
+import "./js/ui/dragdrop.js";
+import "./js/ui/wireTool.js";
 
-        tools.forEach(btn=>{
-            btn.classList.remove("active-tool");
-        });
+import { components, canvasState } from "./js/ui/canvas.js";
+import { wires, drawWires } from "./js/ui/wireTool.js";
 
-        button.classList.add("active-tool");
-        statusText.textContent="Status : "+button.textContent+" tool selected";
-    });
+const resetBtn = document.getElementById("resetBtn");
+
+resetBtn.addEventListener("click", () => {
+
+    components.length = 0;
+
+    wires.length = 0;
+
+    canvasState.selectedComponent = null;
+
+    canvasState.draggingCandidate = false;
+
+    document.getElementById("propertiesContent").innerHTML =
+        "<p>Select a component.</p>";
+
+    document.getElementById("simulationOutput").innerHTML =
+        "Results will appear here.";
+
+    drawWires();
+
 });

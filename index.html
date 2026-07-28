@@ -1,71 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DC Circuit Simulator</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC Circuit Simulator</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="toolbar">
-    <h1>DC Circuit Simulator</h1>
-    <div class="toolbar-buttons">
-        <button id="batteryBtn">Battery</button>
-<button id="resistorBtn">Resistor</button>
-<button id="wireBtn">Wire</button>
-<button id="switchBtn">Switch</button>
-<button id="deleteBtn">Delete</button>
-    </div>
+<header class="topbar">
+<div>
+<h1>DC Circuit Simulator</h1>
+<p>Build a circuit, connect terminals and run simulation.</p>
+</div>
+
+<div class="top-buttons">
+<button id="runBtn">Run Simulation</button>
+<button id="resetBtn">Reset</button>
+</div>
 </header>
 
-    <main class="container">
+<div class="main-container">
 
-        <section class="canvas">
-    <div class="canvas-header">
-        <h2>Drawing Workspace</h2>
-    </div>
-    <canvas
-        id="circuitCanvas"
-        width="1000"
-        height="600">
-    </canvas>
+<aside class="left-panel">
+
+<h2>Components</h2>
+<button id="selectBtn">Select</button>
+<button id="batteryBtn">🔋 Battery</button>
+
+<button id="resistorBtn">≈ Resistor</button>
+
+<button id="switchBtn">/ Switch</button>
+
+<button id="wireBtn">── Wire Tool</button>
+
+<button id="deleteBtn">🗑 Delete</button>
+
+<p class="hint">
+Select a tool and click inside the canvas.
+</p>
+
+</aside>
+
+<section class="center-panel">
+
+<div class="canvas-header">
+<h3>Circuit Canvas</h3>
+<span id="statusText">Ready</span>
+</div>
+
+<canvas
+id="circuitCanvas"
+width="950"
+height="650">
+</canvas>
+
 </section>
 
-        <aside class="output">
-            <h2>Output</h2>
+<aside class="right-panel">
 
-            <div class="info-box">
-    <span>Total Resistance</span>
-    <strong>0 Ω</strong>
+<div class="property-box">
+
+<h2>Properties</h2>
+
+<div id="propertiesContent">
+
+<p>Select a component.</p>
+
 </div>
 
-<div class="info-box">
-    <span>Current</span>
-    <strong>0 A</strong>
 </div>
 
-<div class="info-box">
-    <span>Voltage</span>
-    <strong>0 V</strong>
+<div class="output-box">
+
+<h2>Simulation Output</h2>
+
+<div id="simulationOutput">
+
+Results will appear here.
+
 </div>
 
-<div class="info-box">
-    <span>Power</span>
-    <strong>0 W</strong>
 </div>
 
-            <button>Run Simulation</button>
-            <button>Clear Circuit</button>
+</aside>
 
-        </aside>
+</div>
 
-    </main>
-    <footer class="statusbar">
-    <span id="statusText">Status : Ready</span>
-</footer>
-    <script src="app.js"></script>
+<script type="module" src="app.js"></script>
 
 </body>
 </html>
