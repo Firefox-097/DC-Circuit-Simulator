@@ -1,15 +1,10 @@
-// graph.js
-
 class Graph {
 
     constructor() {
-
         this.nodes = [];
-
         this.branches = [];
-
         this.components = [];
-
+        this.wires = [];
     }
 
     addNode(node) {
@@ -22,6 +17,10 @@ class Graph {
 
     addComponent(component) {
         this.components.push(component);
+    }
+
+    addWire(wire) {
+        this.wires.push(wire);
     }
 
 }
