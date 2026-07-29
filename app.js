@@ -10,9 +10,20 @@ import Simulator from "./js/solver/simulator.js";
 
 const simulator = new Simulator();
 const runBtn = document.getElementById("runBtn");
+
 runBtn.addEventListener("click", () => {
 
-    const result = simulator.startSimulation();
+    const result = simulator.startSimulation(
+        components,
+        wires
+    );
+
+    if (result.error) {
+        document.getElementById("simulationOutput").innerHTML = `
+            <p>${result.error}</p>
+        `;
+        return;
+    }
 
     document.getElementById("simulationOutput").innerHTML = `
         <p>Total Resistance: ${result.resistance} Ω</p>
