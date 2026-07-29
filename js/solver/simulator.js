@@ -1,6 +1,6 @@
 // simulator.js
 
-import sampleGraph from "./sampleGraph.js";
+import GraphBuilder from "../graph/graphBuilder.js";
 import GraphReader from "./graphReader.js";
 import KCLGenerator from "./kclGenerator.js";
 import MatrixBuilder from "./matrixBuilder.js";
@@ -10,19 +10,43 @@ import VoltageCalculator from "./voltageCalculator.js";
 import PowerCalculator from "./powerCalculator.js";
 
 class Simulator {
+    startSimulation(components, wires) {
+        if (components.length === 0) {
+    return {
+        error: "Circuit is empty"
+    };
+}
 
-    constructor() {
-        this.graph = sampleGraph;
-    }
+const builder = new GraphBuilder(
+    components,
+    wires
+);
 
-    startSimulation() {
-
+const graph = builder.buildGraph();
         console.log("===== Simulation Started =====");
 
         // Step 1: Read the graph
-        const reader = new GraphReader(this.graph);
+        const reader = new GraphReader(graph);
         const graphData = reader.readGraph();
+const battery = graphData.components.find(
+    component => component.type === "battery"
+);
 
+const resistor = graphData.components.find(
+    component => component.type === "resistor"
+);
+
+if (!battery) {
+    return {
+        error: "Battery not found"
+    };
+}
+
+if (!resistor) {
+    return {
+        error: "Resistor not found"
+    };
+}
         console.log("Graph Data:");
         console.log(graphData);
 
@@ -67,9 +91,7 @@ class Simulator {
 
         // Return results for the UI
         return {
-            resistance: graphData.components.find(
-                component => component.type === "resistor"
-            ).resistance,
+            resistance: resistor.resistance,
 
             current: finalCurrent,
             voltage: voltage,
