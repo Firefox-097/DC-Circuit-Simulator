@@ -2,19 +2,50 @@
 
 class PowerCalculator {
 
-    constructor(voltage, current) {
-        this.voltage = voltage;
-        this.current = current;
+    constructor(graphData, branchCurrents, componentVoltages) {
+
+        this.graphData = graphData;
+        this.branchCurrents = branchCurrents;
+        this.componentVoltages = componentVoltages;
+
     }
 
     calculate() {
 
-        const power = this.voltage * this.current;
+        const componentPowers = [];
 
-        console.log("Power:");
-        console.log(power + " W");
+        this.graphData.branches.forEach(branch => {
 
-        return power;
+            const currentData = this.branchCurrents.find(
+                current => current.branch === branch.id
+            );
+
+            const voltageData = this.componentVoltages.find(
+                voltage => voltage.component === branch.component
+            );
+
+            // Skip if data is unavailable
+            if (!currentData || !voltageData) {
+                return;
+            }
+
+            const power =
+                voltageData.voltage * currentData.current;
+
+            componentPowers.push({
+
+                component: branch.component,
+
+                power: power
+
+            });
+
+        });
+
+        console.log("Component Powers:");
+        console.log(componentPowers);
+
+        return componentPowers;
 
     }
 

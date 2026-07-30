@@ -56,10 +56,10 @@ class GaussianSolver {
             }
         }
 
-        console.log("Current calculated using Gaussian Elimination:");
-        console.log(solution[0]);
+        console.log("Node Voltages:");
+console.log(solution);
 
-        return solution[0];
+return solution;
     }
 
 }

@@ -6,19 +6,28 @@ class GraphReader {
     }
     readGraph() {
         const nodes = this.graph.nodes;
-        const branches = this.graph.branches;
-        const components = this.graph.components;
-        console.log("Nodes:");
-        console.log(nodes);
-        console.log("Branches:");
-        console.log(branches);
-        console.log("Components:");
-        console.log(components);
-        return {
-            nodes,
-            branches,
-            components
-        };
+const branches = this.graph.branches;
+const components = this.graph.components;
+const wires = this.graph.wires;
+
+console.log("Nodes:");
+console.log(nodes);
+
+console.log("Branches:");
+console.log(branches);
+
+console.log("Components:");
+console.log(components);
+
+console.log("Wires:");
+console.log(wires);
+
+return {
+    nodes,
+    branches,
+    components,
+    wires
+};
     }
 }
 export default GraphReader;

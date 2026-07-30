@@ -28,25 +28,7 @@ const graph = builder.buildGraph();
         // Step 1: Read the graph
         const reader = new GraphReader(graph);
         const graphData = reader.readGraph();
-const battery = graphData.components.find(
-    component => component.type === "battery"
-);
 
-const resistor = graphData.components.find(
-    component => component.type === "resistor"
-);
-
-if (!battery) {
-    return {
-        error: "Battery not found"
-    };
-}
-
-if (!resistor) {
-    return {
-        error: "Resistor not found"
-    };
-}
         console.log("Graph Data:");
         console.log(graphData);
 
@@ -66,37 +48,66 @@ if (!resistor) {
 
         // Step 4: Solve using Gaussian Elimination
         const gaussianSolver = new GaussianSolver(matrixData);
-        const current = gaussianSolver.solve();
+
+const nodeVoltages = gaussianSolver.solve();
 
         // Step 5: Calculate Current
-        const currentCalculator = new CurrentCalculator(current);
-        const finalCurrent = currentCalculator.calculate();
-
+    const currentCalculator = new CurrentCalculator(
+    graphData,
+    matrixData.nodeIds,
+    nodeVoltages,
+    matrixData.groundNode
+);
+const branchCurrents = currentCalculator.calculate();
         // Step 6: Calculate Voltage
-        const voltageCalculator = new VoltageCalculator(graphData);
-        const voltage = voltageCalculator.calculate();
+        const voltageCalculator = new VoltageCalculator(
+    graphData,
+    matrixData.nodeIds,
+    nodeVoltages,
+    matrixData.groundNode
+);
+const componentVoltages = voltageCalculator.calculate();
 
         // Step 7: Calculate Power
-        const powerCalculator = new PowerCalculator(voltage, finalCurrent);
-        const power = powerCalculator.calculate();
+        const powerCalculator = new PowerCalculator(
+    graphData,
+    branchCurrents,
+    componentVoltages
+);
 
+const componentPowers = powerCalculator.calculate();
         console.log("==============================");
-        console.log("Simulation Results");
-        console.log("==============================");
-        console.log("Current :", finalCurrent, "A");
-        console.log("Voltage :", voltage, "V");
-        console.log("Power   :", power, "W");
+
+console.log("Simulation Results");
+
+console.log("==============================");
+
+console.log("Branch Currents:");
+
+console.log(branchCurrents);
+
+console.log("Component Voltages:");
+
+console.log(componentVoltages);
+
+console.log("Component Powers:");
+
+console.log(componentPowers);
 
         console.log("===== Simulation Finished =====");
 
         // Return results for the UI
-        return {
-            resistance: resistor.resistance,
+      return {
 
-            current: finalCurrent,
-            voltage: voltage,
-            power: power
-        };
+    nodeVoltages,
+
+    branchCurrents,
+
+    componentVoltages,
+
+    componentPowers
+
+};
     }
 
 }
