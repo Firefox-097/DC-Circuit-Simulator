@@ -66,20 +66,26 @@ getCurrentTool()==="resistor"||
 getCurrentTool()==="switch"
 ){
 
+const tool = getCurrentTool();
+
 components.push({
 
-id:Date.now(),
+    id: Date.now(),
 
-type:getCurrentTool(),
+    type: tool,
 
-x:mouseX,
+    x: mouseX,
 
-y:mouseY,
+    y: mouseY,
 
-terminals:{
-left:{x:mouseX-30,y:mouseY},
-right:{x:mouseX+30,y:mouseY}
-}
+    voltage: tool === "battery" ? 10 : undefined,
+
+    resistance: tool === "resistor" ? 100 : undefined,
+
+    terminals: {
+        left: { x: mouseX - 30, y: mouseY },
+        right: { x: mouseX + 30, y: mouseY }
+    }
 
 });
 

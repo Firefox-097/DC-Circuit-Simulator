@@ -28,6 +28,8 @@ const graph = builder.buildGraph();
         // Step 1: Read the graph
         const reader = new GraphReader(graph);
         const graphData = reader.readGraph();
+        console.log("Battery Object:", graphData.components.find(c => c.type === "battery"));
+console.log("Resistor Object:", graphData.components.find(c => c.type === "resistor"));
 const battery = graphData.components.find(
     component => component.type === "battery"
 );
