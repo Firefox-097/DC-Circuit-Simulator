@@ -164,19 +164,45 @@ class GraphBuilder {
         node1.addComponent(component.id);
         node2.addComponent(component.id);
 
-        const branch = new Branch(
+        // Determine electrical value
+let value = 0;
 
-            `B${this.graph.branches.length + 1}`,
+switch (component.type) {
 
-            node1.id,
+    case "battery":
+        value = component.voltage;
+        break;
 
-            node2.id,
+    case "resistor":
+        value = component.resistance;
+        break;
 
-            component.id
+    case "switch":
+        value = component.closed ? 0 : Infinity;
+        break;
 
-        );
+    default:
+        value = 0;
 
-        this.graph.addBranch(branch);
+}
+
+const branch = new Branch(
+
+    `B${this.graph.branches.length + 1}`,
+
+    node1.id,
+
+    node2.id,
+
+    component.id,
+
+    component.type,
+
+    value
+
+);
+
+this.graph.addBranch(branch);
 
     });
 
