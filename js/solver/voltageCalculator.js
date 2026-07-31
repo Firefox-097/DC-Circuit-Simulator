@@ -2,24 +2,82 @@
 
 class VoltageCalculator {
 
-    constructor(graphData) {
-        this.graphData = graphData;
-    }
+    constructor(
+    graphData,
+    nodeIds,
+    nodeVoltages,
+    groundNode
+) {
+
+    this.graphData = graphData;
+
+    this.nodeIds = nodeIds;
+
+    this.nodeVoltages = nodeVoltages;
+
+    this.groundNode = groundNode;
+
+}
 
     calculate() {
 
-        const battery = this.graphData.components.find(
-            component => component.type === "battery"
-        );
+        const componentVoltages = [];
 
-        if (!battery) {
-            throw new Error("Battery not found.");
-        }
+        this.graphData.branches.forEach(branch => {
 
-        console.log("Voltage:");
-        console.log(battery.voltage + " V");
+          const fromIndex =
+    this.nodeIds.indexOf(branch.from);
 
-        return battery.voltage;
+const toIndex =
+    this.nodeIds.indexOf(branch.to);
+
+// FROM node voltage
+let fromVoltage;
+
+if (branch.from === this.groundNode) {
+
+    fromVoltage = 0;
+
+} else {
+
+    fromVoltage =
+        this.nodeVoltages[fromIndex];
+
+}
+
+// TO node voltage
+let toVoltage;
+
+if (branch.to === this.groundNode) {
+
+    toVoltage = 0;
+
+} else {
+
+    toVoltage =
+        this.nodeVoltages[toIndex];
+
+}
+
+            const voltage =
+                fromVoltage - toVoltage;
+
+            componentVoltages.push({
+
+                component: branch.component,
+
+                voltage: voltage
+
+            });
+
+        });
+
+        console.log("Component Voltages:");
+
+        console.log(componentVoltages);
+
+        return componentVoltages;
+
     }
 
 }
