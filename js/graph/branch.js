@@ -2,7 +2,14 @@
 
 class Branch {
 
-    constructor(id, from, to, component) {
+    constructor(
+        id,
+        from,
+        to,
+        component,
+        type,
+        value
+    ) {
 
         this.id = id;
 
@@ -12,8 +19,17 @@ class Branch {
         // Ending node
         this.to = to;
 
-        // Component in between
+        // Component ID
         this.component = component;
+
+        // resistor / battery / switch
+        this.type = type;
+
+        // Electrical value
+        // resistor -> resistance
+        // battery -> voltage
+        this.value = value;
+
     }
 
 }
