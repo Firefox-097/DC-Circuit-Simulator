@@ -166,15 +166,23 @@ class GraphBuilder {
 
         const branch = new Branch(
 
-            `B${this.graph.branches.length + 1}`,
+    `B${this.graph.branches.length + 1}`,
 
-            node1.id,
+    node1.id,
 
-            node2.id,
+    node2.id,
 
-            component.id
+    component.id,
 
-        );
+    component.type,
+
+    component.type === "battery"
+        ? component.voltage
+        : component.type === "resistor"
+        ? component.resistance
+        : 0
+
+);
 
         this.graph.addBranch(branch);
 
