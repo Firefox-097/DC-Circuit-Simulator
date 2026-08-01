@@ -6,7 +6,9 @@ class VoltageCalculator {
     graphData,
     nodeIds,
     nodeVoltages,
-    groundNode
+    groundNode,
+    fixedVoltageNode,
+    fixedVoltage
 ) {
 
     this.graphData = graphData;
@@ -17,6 +19,10 @@ class VoltageCalculator {
 
     this.groundNode = groundNode;
 
+    this.fixedVoltageNode = fixedVoltageNode;
+
+    this.fixedVoltage = fixedVoltage;
+
 }
 
     calculate() {
@@ -25,37 +31,43 @@ class VoltageCalculator {
 
         this.graphData.branches.forEach(branch => {
 
-          const fromIndex =
-    this.nodeIds.indexOf(branch.from);
+          const fromIndex = this.nodeIds.indexOf(branch.from);
+const toIndex = this.nodeIds.indexOf(branch.to);
 
-const toIndex =
-    this.nodeIds.indexOf(branch.to);
+let fromVoltage = 0;
+let toVoltage = 0;
 
-// FROM node voltage
-let fromVoltage;
-
+// FROM node
 if (branch.from === this.groundNode) {
 
     fromVoltage = 0;
 
-} else {
+}
+else if (branch.from === this.fixedVoltageNode) {
 
-    fromVoltage =
-        this.nodeVoltages[fromIndex];
+    fromVoltage = this.fixedVoltage;
+
+}
+else {
+
+    fromVoltage = this.nodeVoltages[fromIndex];
 
 }
 
-// TO node voltage
-let toVoltage;
-
+// TO node
 if (branch.to === this.groundNode) {
 
     toVoltage = 0;
 
-} else {
+}
+else if (branch.to === this.fixedVoltageNode) {
 
-    toVoltage =
-        this.nodeVoltages[toIndex];
+    toVoltage = this.fixedVoltage;
+
+}
+else {
+
+    toVoltage = this.nodeVoltages[toIndex];
 
 }
 

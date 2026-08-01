@@ -8,90 +8,144 @@ class MatrixBuilder {
 
     }
 
-   buildMatrix() {
+    buildMatrix() {
 
-    // Get all node IDs
-    const nodeIds = this.equations.map(
-        equation => equation.node
-    );
+        // Get all node IDs
+        const nodeIds = this.equations.map(
+            equation => equation.node
+        );
 
-    // -----------------------------
-// Choose reference (ground) node
-// -----------------------------
-const groundNode = nodeIds[0];
+        // -----------------------------
+        // Choose reference (ground) node
+        // -----------------------------
+        const groundNode = nodeIds[0];
 
-console.log("Ground Node:");
+        console.log("Ground Node:");
+        console.log(groundNode);
 
-console.log(groundNode);
+        const size = nodeIds.length;
 
-    const size = nodeIds.length;
+        // Initialize conductance matrix
+        const matrix = Array(size)
+            .fill(0)
+            .map(() => Array(size).fill(0));
 
-    // Initialize conductance matrix
-    const matrix = Array(size)
-        .fill(0)
-        .map(() => Array(size).fill(0));
+        // RHS vector
+        const constants = Array(size).fill(0);
 
-    // RHS vector
-    const constants = Array(size).fill(0);
+        // -----------------------------
+        // Find battery-connected node
+        // -----------------------------
+        let fixedVoltageNode = null;
+        let fixedVoltage = 0;
 
-    // Index of reference node
-const groundIndex = nodeIds.indexOf(groundNode);
+        this.equations.forEach(equation => {
 
-    this.equations.forEach((equation, row) => {
+            if (equation.source) {
 
-        // Handle resistors
-        equation.terms.forEach(term => {
+                if (equation.source.from === groundNode) {
 
-           const conductance = term.conductance;
+                    fixedVoltageNode = equation.source.to;
+                    fixedVoltage = equation.source.voltage;
 
-            // Diagonal element
-            matrix[row][row] += conductance;
-
-            // Off-diagonal element
-            const column = nodeIds.indexOf(term.neighbour);
-
-            if (column !== -1) {
-
-                matrix[row][column] -= conductance;
+                }
 
             }
 
         });
 
-       // Handle battery contribution
+        console.log("Fixed Voltage Node:");
+        console.log(fixedVoltageNode);
 
-if (equation.source) {
+        console.log("Fixed Voltage:");
+        console.log(fixedVoltage);
 
-    constants[row] += equation.source.voltage;
+        // Index of reference node
+        const groundIndex = nodeIds.indexOf(groundNode);
 
-}
+        this.equations.forEach((equation, row) => {
 
-    });
+            // Handle resistors
+            equation.terms.forEach(term => {
 
-    console.log("Node Order:");
-    console.log(nodeIds);
+                const conductance = term.conductance;
 
-    console.log("Conductance Matrix:");
-    console.log(matrix);
+                // Diagonal element
+                matrix[row][row] += conductance;
 
-    console.log("Constants:");
-    console.log(constants);
+                // Off-diagonal element
+                const column = nodeIds.indexOf(term.neighbour);
 
-    // -------------------------------------
-// Remove ground node from matrix
-// -------------------------------------
+                if (column !== -1) {
 
-matrix.splice(groundIndex, 1);
+                    matrix[row][column] -= conductance;
 
-constants.splice(groundIndex, 1);
+                }
 
-matrix.forEach(row => {
-    row.splice(groundIndex, 1);
+            });
+
+           // Move known voltage contribution to RHS
+equation.terms.forEach(term => {
+
+    if (term.neighbour === fixedVoltageNode) {
+
+        constants[row] +=
+            term.conductance * fixedVoltage;
+
+    }
+
 });
 
-nodeIds.splice(groundIndex, 1);
+        });
 
- return {
+        console.log("Node Order:");
+        console.log(nodeIds);
+
+        console.log("Conductance Matrix:");
+        console.log(matrix);
+
+        console.log("Constants:");
+        console.log(constants);
+
+        // -------------------------------------
+        // Remove ground node
+        // -------------------------------------
+
+        matrix.splice(groundIndex, 1);
+
+        constants.splice(groundIndex, 1);
+
+        matrix.forEach(row => {
+            row.splice(groundIndex, 1);
+        });
+
+        nodeIds.splice(groundIndex, 1);
+
+        // -------------------------------------
+        // Find fixed node again
+        // -------------------------------------
+
+        const fixedIndex = nodeIds.indexOf(fixedVoltageNode);
+
+        // -------------------------------------
+        // Remove fixed voltage node
+        // -------------------------------------
+
+        if (fixedIndex !== -1) {
+
+            matrix.splice(fixedIndex, 1);
+
+            constants.splice(fixedIndex, 1);
+
+            matrix.forEach(row => {
+                row.splice(fixedIndex, 1);
+            });
+
+            nodeIds.splice(fixedIndex, 1);
+
+        }
+
+        return {
 
     matrix,
 
@@ -99,11 +153,15 @@ nodeIds.splice(groundIndex, 1);
 
     nodeIds,
 
-    groundNode
+    groundNode,
+
+    fixedVoltageNode,
+
+    fixedVoltage
 
 };
 
-}
+    }
 
 }
 

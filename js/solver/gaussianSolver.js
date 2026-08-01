@@ -2,10 +2,14 @@
 
 class GaussianSolver {
 
-    constructor(matrixData) {
-        this.matrix = matrixData.matrix;
-        this.constants = matrixData.constants;
-    }
+ constructor(matrixData) {
+
+    console.log("Received MatrixData:");
+    console.log(matrixData);
+
+    this.matrix = matrixData.matrix;
+    this.constants = matrixData.constants;
+}
 
     solve() {
 
@@ -15,6 +19,11 @@ class GaussianSolver {
 
         const n = matrix.length;
 
+console.log("Matrix before Gaussian:");
+console.table(matrix.map(row => [...row]));
+
+console.log("Constants before Gaussian:");
+console.log([...constants]);
         // Gaussian Elimination
         for (let i = 0; i < n; i++) {
 
@@ -58,6 +67,12 @@ class GaussianSolver {
 
         console.log("Node Voltages:");
 console.log(solution);
+
+console.log("Final Matrix:");
+console.table(matrix);
+
+console.log("Final Constants:");
+console.log(constants);
 
 return solution;
     }

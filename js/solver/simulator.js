@@ -55,7 +55,9 @@ const nodeVoltages = gaussianSolver.solve();
     graphData,
     matrixData.nodeIds,
     nodeVoltages,
-    matrixData.groundNode
+    matrixData.groundNode,
+    matrixData.fixedVoltageNode,
+    matrixData.fixedVoltage
 );
 const branchCurrents = currentCalculator.calculate();
         // Step 6: Calculate Voltage
@@ -63,7 +65,9 @@ const branchCurrents = currentCalculator.calculate();
     graphData,
     matrixData.nodeIds,
     nodeVoltages,
-    matrixData.groundNode
+    matrixData.groundNode,
+    matrixData.fixedVoltageNode,
+    matrixData.fixedVoltage
 );
 const componentVoltages = voltageCalculator.calculate();
 

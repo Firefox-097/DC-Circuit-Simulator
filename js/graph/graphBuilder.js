@@ -164,6 +164,8 @@ class GraphBuilder {
         node1.addComponent(component.id);
         node2.addComponent(component.id);
 
+        console.log("Component:");
+console.log(component);
         // Determine electrical value
 let value = 0;
 
@@ -203,6 +205,9 @@ const branch = new Branch(
 );
 
 this.graph.addBranch(branch);
+
+console.log("Branch Created:");
+console.log(branch);
 
     });
 
