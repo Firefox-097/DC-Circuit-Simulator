@@ -20,10 +20,10 @@ function activateTool(tool){
 currentTool=tool;
 
 Object.values(buttons).forEach(button=>{
-button.style.background="#233455";
+button.style.background="#d7bf8d";
 });
 
-buttons[tool].style.background="#3b82f6";
+buttons[tool].style.background="#a05d00";
 
 statusText.textContent=tool.charAt(0).toUpperCase()+tool.slice(1)+" Tool Selected";
 

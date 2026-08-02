@@ -99,7 +99,7 @@ function drawComponents() {
     components.forEach(component => {
         if (component.type === "battery") {
 
-           ctx.strokeStyle="#ffd54a";
+           ctx.strokeStyle="#2563EB";   // Blue battery
 ctx.lineWidth=3;
 
 ctx.beginPath();
@@ -122,12 +122,17 @@ ctx.moveTo(component.x+8,component.y-28);
 ctx.lineTo(component.x+8,component.y+28);
 ctx.stroke();
 
-ctx.fillStyle="#ffd54a";
 ctx.font="16px Arial";
-ctx.fillText("+",component.x+18,component.y+5);
-ctx.fillText("-",component.x-26,component.y+5);
+
+// Positive terminal
+ctx.fillStyle="#DC2626";
+ctx.fillText("+", component.x+18, component.y+5);
+
+// Negative terminal
+ctx.fillStyle="#DC2626";
+ctx.fillText("-", component.x-26, component.y+5);
 if(component===canvasState.selectedComponent){
-ctx.strokeStyle="yellow";
+ctx.strokeStyle="#F59E0B";
 ctx.lineWidth=2;
 ctx.strokeRect(component.x-35,component.y-32,70,64);
 }
@@ -136,7 +141,7 @@ drawTerminals(component);
 
         else if (component.type === "resistor") {
 
-            ctx.strokeStyle="#53b6ff";
+            ctx.strokeStyle="#C97A1D";
 ctx.lineWidth=3;
 
 ctx.beginPath();
@@ -163,7 +168,7 @@ ctx.lineTo(component.x+30,component.y);
 
 ctx.stroke();
 if(component===canvasState.selectedComponent){
-ctx.strokeStyle="yellow";
+ctx.strokeStyle="#F59E0B";
 ctx.lineWidth=2;
 ctx.strokeRect(component.x-35,component.y-18,70,36);
 }
@@ -172,7 +177,7 @@ drawTerminals(component);
 
         else if (component.type === "switch") {
 
-            ctx.strokeStyle="#ffffff";
+           ctx.strokeStyle="#555555";
 ctx.lineWidth=3;
 
 ctx.beginPath();
@@ -198,7 +203,7 @@ ctx.beginPath();
 ctx.arc(component.x+22,component.y,3,0,Math.PI*2);
 ctx.stroke();
 if(component===canvasState.selectedComponent){
-ctx.strokeStyle="yellow";
+ctx.strokeStyle="#F59E0B";
 ctx.lineWidth=2;
 ctx.strokeRect(component.x-28,component.y-20,56,40);
 }
@@ -211,7 +216,7 @@ function drawTerminals(component){
 
 
 
-ctx.fillStyle="#00ff66";
+ctx.fillStyle="#ff2d2d";
 
 ctx.beginPath();
 ctx.arc(component.terminals.left.x,component.terminals.left.y,5,0,Math.PI*2);

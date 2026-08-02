@@ -44,7 +44,7 @@ const ctx=canvas.getContext("2d");
 
 drawComponents();
 
-ctx.strokeStyle="#00ff99";
+ctx.strokeStyle = "#D81B60";
 ctx.lineWidth=3;
 
 wires.forEach(wire=>{
