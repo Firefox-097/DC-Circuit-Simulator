@@ -27,11 +27,7 @@ runBtn.addEventListener("click", () => {
 
    let output = "";
 
-   output += `
-<h2 style="color:#60a5fa;">
-Simulation Results
-</h2>
-`;
+
 // ===========================
 // Node Voltages
 // ===========================
